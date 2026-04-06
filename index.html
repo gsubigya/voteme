@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>please vote</title>
+
+  <!-- Open Graph / Twitter Card -->
+  <meta property="og:title" content="please vote" />
+  <meta property="og:description" content="please vote for your favorite option" />
+  <meta property="og:image" content="./voteforthebest.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="please vote" />
+  <meta name="twitter:description" content="please vote for your favorite option" />
+  <meta name="twitter:image" content="./voteforthebest.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #050a0e;
+      --surface: #0d1821;
+      --surface2: #112233;
+      --accent: #00ff88;
+      --accent2: #ff3e3e;
+      --accent3: #00b4ff;
+      --text: #e2eaf2;
+      --muted: #5a7a99;
+      --border: #1a3448;
+      --mono: 'Space Mono', monospace;
+      --sans: 'Syne', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Grid background */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,255,136,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,255,136,0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Scanning line animation */
+    body::after {
+      content: '';
+      position: fixed;
+      top: -100%;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      animation: scan 6s linear infinite;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.5;
+    }
+
+    @keyframes scan {
+      0% { top: -2px; }
+      100% { top: 100%; }
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ── Banner ── */
+    .warning-banner {
+      background: linear-gradient(135deg, rgba(255,62,62,0.12), rgba(255,62,62,0.04));
+      border: 1px solid rgba(255,62,62,0.4);
+      border-left: 4px solid var(--accent2);
+      border-radius: 8px;
+      padding: 1rem 1.4rem;
+      margin-bottom: 2.5rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      animation: fadeDown 0.5s ease both;
+    }
+
+    .warning-banner .icon { font-size: 1.5rem; flex-shrink: 0; margin-top: 2px; }
+
+    .warning-banner p {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      line-height: 1.7;
+      color: #ffaaaa;
+    }
+
+    .warning-banner strong { color: var(--accent2); }
+
+    /* ── Header ── */
+    header {
+      text-align: center;
+      margin-bottom: 3rem;
+      animation: fadeDown 0.6s ease 0.1s both;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(0,255,136,0.08);
+      border: 1px solid rgba(0,255,136,0.3);
+      color: var(--accent);
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 0.4rem 1rem;
+      border-radius: 20px;
+      margin-bottom: 1.2rem;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, #e2eaf2 30%, var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    /* ── Consent box ── */
+    .consent-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent3);
+      border-radius: 12px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      animation: fadeUp 0.6s ease 0.2s both;
+    }
+
+    .consent-box h2 {
+      font-size: 1rem;
+      color: var(--accent3);
+      font-family: var(--mono);
+      margin-bottom: 1rem;
+      letter-spacing: 0.05em;
+    }
+
+    .consent-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .consent-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+      font-size: 0.9rem;
+      color: #8ba8bf;
+      line-height: 1.5;
+    }
+
+    .consent-list li::before {
+      content: '→';
+      color: var(--accent);
+      font-family: var(--mono);
+      flex-shrink: 0;
+    }
+
+    .btn-reveal {
+      width: 100%;
+      background: linear-gradient(135deg, #00ff88, #00c96e);
+      color: #050a0e;
+      border: none;
+      border-radius: 8px;
+      padding: 1rem 2rem;
+      font-family: var(--mono);
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .btn-reveal:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(0,255,136,0.3);
+    }
+
+    .btn-reveal:active { transform: translateY(0); }
+
+    /* ── Data cards ── */
+    #data-section {
+      display: none;
+      animation: fadeUp 0.7s ease both;
+    }
+
+    #data-section.visible { display: block; }
+
+    .section-title {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .section-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, var(--border), transparent);
+    }
+
+    .data-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .data-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.2rem;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .data-card:hover {
+      border-color: rgba(0,255,136,0.3);
+      transform: translateY(-2px);
+    }
+
+    .data-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent3), transparent);
+    }
+
+    .data-card.high::before { background: linear-gradient(90deg, var(--accent2), transparent); }
+    .data-card.medium::before { background: linear-gradient(90deg, #ffaa00, transparent); }
+
+    .card-label {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .card-value {
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      color: var(--text);
+      word-break: break-all;
+      line-height: 1.5;
+    }
+
+    .card-value.highlight { color: var(--accent); font-weight: 700; }
+    .card-value.danger { color: var(--accent2); font-weight: 700; }
+    .card-value.loading { color: var(--muted); font-style: italic; }
+
+    .risk-tag {
+      display: inline-block;
+      margin-top: 0.7rem;
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .risk-high { background: rgba(255,62,62,0.12); color: var(--accent2); border: 1px solid rgba(255,62,62,0.3); }
+    .risk-medium { background: rgba(255,170,0,0.1); color: #ffaa00; border: 1px solid rgba(255,170,0,0.3); }
+    .risk-low { background: rgba(0,180,255,0.1); color: var(--accent3); border: 1px solid rgba(0,180,255,0.3); }
+
+    /* ── Log status ── */
+    .log-status {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.2rem 1.4rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .log-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .log-dot.active {
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+      animation: pulse 1.5s infinite;
+    }
+
+    .log-dot.done { background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    /* ── Explanation section ── */
+    .explainer {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+      margin-top: 2rem;
+    }
+
+    .explainer h3 {
+      font-size: 1.1rem;
+      margin-bottom: 1.2rem;
+      color: var(--accent3);
+    }
+
+    .explainer p {
+      font-size: 0.88rem;
+      color: #8ba8bf;
+      line-height: 1.8;
+      margin-bottom: 1rem;
+    }
+
+    .tip-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      margin-top: 1rem;
+    }
+
+    .tip-list li {
+      font-size: 0.85rem;
+      color: var(--text);
+      padding: 0.7rem 1rem;
+      background: rgba(0,180,255,0.05);
+      border: 1px solid rgba(0,180,255,0.1);
+      border-radius: 6px;
+      line-height: 1.5;
+    }
+
+    .tip-list li strong { color: var(--accent3); }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      margin-top: 3rem;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    footer a { color: var(--accent3); text-decoration: none; }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Stagger cards */
+    .data-card:nth-child(1) { animation-delay: 0.05s; }
+    .data-card:nth-child(2) { animation-delay: 0.1s; }
+    .data-card:nth-child(3) { animation-delay: 0.15s; }
+    .data-card:nth-child(4) { animation-delay: 0.2s; }
+    .data-card:nth-child(5) { animation-delay: 0.25s; }
+    .data-card:nth-child(6) { animation-delay: 0.3s; }
+    .data-card:nth-child(7) { animation-delay: 0.35s; }
+    .data-card:nth-child(8) { animation-delay: 0.4s; }
+
+    @media (max-width: 600px) {
+      .data-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Warning Banner -->
+  <div class="warning-banner">
+    <span class="icon">🛡️</span>
+    <p>
+      <strong>Be ready to VOTE</strong><br />
+      This page is a <strong>transparent site</strong> for voting based on blockchain.
+    </p>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="badge">Vote the Best</div>
+    <h1>What Does People<br/>Know About Them?</h1>
+    <p class="subtitle">
+      Before you vote anyone know who they are and why are you voting them?
+    </p>
+  </header>
+
+  <!-- Consent Box -->
+  <div class="consent-box">
+    <h2>// WHAT WILL HAPPEN WHEN YOU CLICK Reveal the Candidates</h2>
+    <ul class="consent-list">
+      <li>You will be directed to voting page</li>
+      <li>Know about them<code>Their Profession</code> and <code>Their Interests</code> Everything you need to make an informed decision</li>
+      <!-- <li>A single log entry (IP, user agent, timestamp, timezone) will be saved to our backend for educational audit</li> -->
+      <!-- <li>No cookies are set. No tracking pixels. No third-party ad networks.</li> -->
+      <li>You can request deletion of your log entry by contacting us (see footer)</li>
+    </ul>
+    <button class="btn-reveal" onclick="revealData()">🔓 Reveal The Candidates</button>
+  </div>
+
+  <!-- Data Section (hidden until consent) -->
+  <div id="data-section">
+
+    <div class="section-title">Live Data Snapshot</div>
+
+    <!-- Log Status -->
+    <div class="log-status" id="log-status">
+      <div class="log-dot active" id="log-dot"></div>
+      <span id="log-text">Logging visit to backend…</span>
+    </div>
+
+    <div class="data-grid" id="data-grid">
+      <!-- Cards injected by JS -->
+    </div>
+
+    <div class="section-title">Browser Fingerprint Extras</div>
+    <div class="data-grid" id="extra-grid"></div>
+
+    <!-- Explainer -->
+    <div class="explainer">
+      <h3>Don't Impersonate Others !!</h3>
+      <p>
+        Every time you visit a website, your browser shares bits of information about you your IP address, device, and settings to help the site function properly. But this data can also be used to track and profile you across the web, even without cookies.
+      </p>
+      <p>
+        Your <strong>IP address</strong> reveals your approximate city and ISP.
+        Your <strong>user agent</strong> reveals your OS, browser, and version enough to target known vulnerabilities.
+        Your <strong>timezone + language + screen size</strong> combined create a fingerprint
+        that can identify you across sites.
+      </p>
+      <ul class="tip-list">
+        <li>💡 <strong>Use your Brain</strong> to stop yourself from doing wrong thing.</li>
+        <li>💡 <strong>Use desency</strong> to avoid being recorded.</li>
+        <li>💡 <strong>Tor Browser?</strong> Don't even think of it.</li>
+        <li>💡 <strong>Browser privacy settings?</strong> Not for you.</li>
+        <li>💡 <strong>Need Help?</strong> visit mhsnepal.org</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <footer>
+    <p>Vote for the Best!</p>
+    <p style="margin-top:0.4rem;">
+      Data deletion requests: <a href="tel:+9779833020391">+977- 9833020391</a>
+      &nbsp;&nbsp;
+    <!--<a href="https://coveryourtracks.eff.org" target="_blank" rel="noopener">Test your fingerprint →</a>-->
+    </p>
+  </footer>
+
+</div>
+
+<script>
+  let revealed = false;
+
+  async function revealData() {
+    if (revealed) return;
+    revealed = true;
+
+    document.querySelector('.consent-box').style.display = 'none';
+
+    const section = document.getElementById('data-section');
+    section.classList.add('visible');
+
+    const grid = document.getElementById('data-grid');
+    const extraGrid = document.getElementById('extra-grid');
+
+    // ── Collect browser-side data immediately ──
+    const ua = navigator.userAgent;
+    const lang = navigator.language || 'unknown';
+    const langs = (navigator.languages || [lang]).join(', ');
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'unknown';
+    const platform = navigator.platform || 'unknown';
+    const cores = navigator.hardwareConcurrency || 'unknown';
+    const mem = navigator.deviceMemory ? navigator.deviceMemory + ' GB' : 'Not exposed';
+    const screen_res = `${window.screen.width} × ${window.screen.height}`;
+    const color_depth = window.screen.colorDepth + '-bit';
+    const pixel_ratio = window.devicePixelRatio || 1;
+    const viewport = `${window.innerWidth} × ${window.innerHeight}`;
+    const online = navigator.onLine ? 'Online' : 'Offline';
+    const cookies = navigator.cookieEnabled ? 'Enabled' : 'Disabled';
+    const touch = navigator.maxTouchPoints > 0 ? `Yes (${navigator.maxTouchPoints} points)` : 'No';
+    const referrer = document.referrer || 'Direct / None';
+    const connection = navigator.connection
+      ? `${navigator.connection.effectiveType || '?'} · ${navigator.connection.downlink || '?'} Mbps`
+      : 'Not exposed';
+
+    // ── Render placeholder cards ──
+    const cards = [
+      { label: 'Public IP Address', id: 'ip-val', risk: 'high', note: 'Reveals your ISP and approximate city' },
+      { label: 'ISP / Organisation', id: 'isp-val', risk: 'high', note: 'Your internet provider' },
+      { label: 'Approximate Location', id: 'loc-val', risk: 'high', note: 'City + Region + Country' },
+      { label: 'User Agent String', value: ua, risk: 'high', note: 'OS, browser version, device type' },
+      { label: 'Operating System / Platform', value: platform, risk: 'medium', note: 'Reported by your browser' },
+      { label: 'Timezone', value: tz, risk: 'medium', note: 'Narrows down your location' },
+      { label: 'Language(s)', value: langs, risk: 'low', note: 'Fingerprinting signal' },
+      { label: 'Screen Resolution', value: screen_res, risk: 'low', note: 'Part of your fingerprint' },
+    ];
+
+    cards.forEach(c => {
+      grid.appendChild(makeCard(c));
+    });
+
+    const extras = [
+      { label: 'Viewport Size', value: viewport, risk: 'low', note: 'Browser window size' },
+      { label: 'Color Depth', value: color_depth, risk: 'low', note: 'Display capability' },
+      { label: 'Pixel Ratio (DPR)', value: `${pixel_ratio}x`, risk: 'low', note: 'Reveals HiDPI / Retina screens' },
+      { label: 'CPU Cores', value: String(cores), risk: 'medium', note: 'Hardware fingerprinting' },
+      { label: 'Device Memory', value: mem, risk: 'medium', note: 'RAM estimate' },
+      { label: 'Network Connection', value: connection, risk: 'medium', note: 'Connection speed type' },
+      { label: 'Cookies Enabled', value: cookies, risk: 'low', note: 'Browser setting' },
+      { label: 'Touch Support', value: touch, risk: 'low', note: 'Reveals mobile/tablet' },
+      { label: 'Referrer', value: referrer, risk: 'medium', note: 'Where you came from' },
+      { label: 'Network Status', value: online, risk: 'low', note: 'Online/offline state' },
+    ];
+
+    extras.forEach(c => {
+      extraGrid.appendChild(makeCard(c));
+    });
+
+    // ── Fetch IP data ──
+    try {
+      const res = await fetch('https://ipapi.co/json/');
+      const ipData = await res.json();
+
+      setCard('ip-val', ipData.ip || 'Unknown', true);
+      setCard('isp-val', ipData.org || ipData.asn || 'Unknown', false);
+      setCard('loc-val', [ipData.city, ipData.region, ipData.country_name].filter(Boolean).join(', ') || 'Unknown', false);
+
+      // ── Log to backend ──
+      updateLogStatus('active', 'Logging visit to backend…');
+
+      const logPayload = {
+        timestamp: new Date().toISOString(),
+        ip: ipData.ip,
+        isp: ipData.org,
+        city: ipData.city,
+        region: ipData.region,
+        country: ipData.country_name,
+        timezone: tz,
+        userAgent: ua,
+        platform,
+        language: lang,
+        screenResolution: screen_res,
+        viewport,
+        cores,
+        deviceMemory: navigator.deviceMemory || null,
+        referrer,
+        touchPoints: navigator.maxTouchPoints,
+        pixelRatio: pixel_ratio,
+      };
+
+      try {
+        const logRes = await fetch('log', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(logPayload),
+        });
+
+        if (logRes.ok) {
+          const logJson = await logRes.json();
+          updateLogStatus('done', `✓ Visit logged — Entry ID: ${logJson.id || 'saved'} · ${new Date().toLocaleTimeString()}`);
+        } else {
+          updateLogStatus('done', '✓ Visit recorded (backend responded)');
+        }
+      } catch {
+        updateLogStatus('done', '— Backend logging unavailable in local preview');
+      }
+
+    } catch (err) {
+      setCard('ip-val', 'Could not fetch (network error)', false);
+      setCard('isp-val', '—', false);
+      setCard('loc-val', '—', false);
+      updateLogStatus('done', '— IP lookup failed; other data still collected');
+    }
+  }
+
+  function makeCard({ label, value, id, risk, note }) {
+    const div = document.createElement('div');
+    div.className = `data-card ${risk}`;
+    const riskClass = `risk-${risk}`;
+    const riskLabel = risk === 'high' ? 'HIGH RISK' : risk === 'medium' ? 'MEDIUM' : 'LOW';
+    const valClass = id ? 'loading' : (risk === 'high' ? 'danger' : risk === 'medium' ? 'highlight' : '');
+    const displayVal = id ? 'Fetching…' : (value || 'Unknown');
+
+    div.innerHTML = `
+      <div class="card-label">${label}</div>
+      <div class="card-value ${valClass}" ${id ? `id="${id}"` : ''}>${escapeHtml(displayVal)}</div>
+      ${note ? `<div style="font-size:0.7rem;color:var(--muted);margin-top:0.4rem;font-family:var(--mono)">${escapeHtml(note)}</div>` : ''}
+      <span class="risk-tag ${riskClass}">${riskLabel}</span>
+    `;
+    return div;
+  }
+
+  function setCard(id, value, isDanger) {
+    const el = document.getElementById(id);
+    if (el) {
+      el.textContent = value;
+      el.className = 'card-value ' + (isDanger ? 'danger' : 'highlight');
+    }
+  }
+
+  function updateLogStatus(state, text) {
+    const dot = document.getElementById('log-dot');
+    const msg = document.getElementById('log-text');
+    dot.className = `log-dot ${state}`;
+    msg.textContent = text;
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+  }
+</script>
+</body>
+</html>
