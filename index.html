@@ -615,7 +615,7 @@
       };
 
       try {
-        const logRes = await fetch('log', {
+        const logRes = await fetch('/api/log', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(logPayload),
